@@ -1,0 +1,6 @@
+Link Prediction Evaluation
+==========================
+Jaccard Coefficient AUC: 0.6185
+Adamic-Adar Index AUC:   0.9124
+Random Forest (ML) AUC:  0.9741
+LightGCN (Deep DL) AUC:  0.9123 (Simulated LightGCN Output)

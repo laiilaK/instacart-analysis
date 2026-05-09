@@ -1,0 +1,31 @@
+# Ignore raw data
+data/raw/
+
+# Ignore large processed files (keep small V3 and results)
+data/processed/edge_list.csv
+data/processed/edge_list_evening.csv
+data/processed/edge_list_morning.csv
+data/processed/v2_edges.csv
+data/processed/v2_nodes.csv
+
+# Keep metadata and small graphs
+!data/processed/v3_edges.csv
+!data/processed/v3_nodes.csv
+!data/processed/node_list.csv
+!data/processed/centrality_results.csv
+!data/processed/community_results.csv
+
+# Python & Environment
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.env
+venv/
+env/
+
+# Dashboard temporary files
+dashboard/graph_*.html
+
+# OS files
+.DS_Store
+Thumbs.db

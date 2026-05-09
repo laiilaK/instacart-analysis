@@ -1,0 +1,312 @@
+product_id,product_name,aisle_id,department_id,aisle,department
+45,European Cucumber,83,4,fresh vegetables,produce
+196,Soda,77,7,soft drinks,beverages
+260,Cantaloupe,24,4,fresh fruits,produce
+329,Organic Whole Grassmilk Milk,84,16,milk,dairy eggs
+432,Vanilla Almond Breeze Almond Milk,91,16,soy lactosefree,dairy eggs
+651,Organic Salted Butter,36,16,butter,dairy eggs
+890,Organic Diced Tomatoes,81,15,canned jarred vegetables,canned goods
+1158,Mango Chunks,116,1,frozen produce,frozen
+1463,Organic Milk,84,16,milk,dairy eggs
+1511,2% Reduced Fat DHA Omega-3 Reduced Fat Milk,84,16,milk,dairy eggs
+1940,Organic 2% Reduced Fat Milk,84,16,milk,dairy eggs
+2086,Sustainably Soft Bath Tissue,54,17,paper goods,household
+2295,Yellow Bell Pepper,83,4,fresh vegetables,produce
+2825,Organic Original Hommus,67,20,fresh dips tapenades,deli
+2966,Pure Coconut Water,98,7,juice nectars,beverages
+3599,Baked Aged White Cheddar Rice and Corn Puffs,23,19,popcorn jerky,snacks
+3896,Organic Honey Sweet Whole Wheat Bread,112,3,bread,bakery
+3952,Organic Broccoli Crowns,83,4,fresh vegetables,produce
+3957,100% Raw Coconut Water,31,7,refrigerated,beverages
+4210,Whole Milk,84,16,milk,dairy eggs
+4605,Yellow Onions,83,4,fresh vegetables,produce
+4799,Shredded Parmesan,21,16,packaged cheese,dairy eggs
+4920,Seedless Red Grapes,123,4,packaged vegetables fruits,produce
+4957,Total 2% Lowfat Greek Strained Yogurt With Blueberry,120,16,yogurt,dairy eggs
+5025,Green Onions,83,4,fresh vegetables,produce
+5077,100% Whole Wheat Bread,112,3,bread,bakery
+5134,Organic Thompson Seedless Raisins,117,19,nuts seeds dried fruit,snacks
+5194,Organic Bunny Fruit Snacks Berry Patch,50,19,fruit vegetable snacks,snacks
+5212,Watermelon Chunks,123,4,packaged vegetables fruits,produce
+5450,Small Hass Avocado,24,4,fresh fruits,produce
+5479,Italian Sparkling Mineral Water,115,7,water seltzer sparkling water,beverages
+5646,Organic Turkey Bacon,106,12,hot dogs bacon sausage,meat seafood
+5782,Grade A Large White Eggs,86,16,eggs,dairy eggs
+5785,Organic Reduced Fat 2% Milk,84,16,milk,dairy eggs
+5818,White Onion,83,4,fresh vegetables,produce
+5876,Organic Lemon,24,4,fresh fruits,produce
+6046,Boneless Skinless Chicken Breast,35,12,poultry counter,meat seafood
+6104,Whole Milk Plain Yogurt,120,16,yogurt,dairy eggs
+6184,Clementines,32,4,packaged produce,produce
+6187,Raisin Bran Cereal,121,14,cereal,breakfast
+6348,Mini Original Babybel Cheese,21,16,packaged cheese,dairy eggs
+7021,Organic Tomato Paste,81,15,canned jarred vegetables,canned goods
+7781,Organic Sticks Low Moisture Part Skim Mozzarella String Cheese,21,16,packaged cheese,dairy eggs
+7948,Organic Unsalted Butter,36,16,butter,dairy eggs
+8021,100% Recycled Paper Towels,54,17,paper goods,household
+8048,Packaged Grape Tomatoes,32,4,packaged produce,produce
+8174,Organic Navel Orange,24,4,fresh fruits,produce
+8193,Russet Potato,83,4,fresh vegetables,produce
+8277,Apple Honeycrisp Organic,24,4,fresh fruits,produce
+8309,Nonfat Icelandic Style Strawberry Yogurt,120,16,yogurt,dairy eggs
+8424,Broccoli Crown,83,4,fresh vegetables,produce
+8518,Organic Red Onion,83,4,fresh vegetables,produce
+8670,Diced Tomatoes,81,15,canned jarred vegetables,canned goods
+9076,Blueberries,116,1,frozen produce,frozen
+9387,Granny Smith Apples,24,4,fresh fruits,produce
+9839,Organic Broccoli,83,4,fresh vegetables,produce
+10132,Organic American Cheese Singles,21,16,packaged cheese,dairy eggs
+10246,Organic Celery Hearts,83,4,fresh vegetables,produce
+10673,Original Nooks & Crannies English Muffins,93,3,breakfast bakery,bakery
+10749,Organic Red Bell Pepper,83,4,fresh vegetables,produce
+10957,Fridge Pack Cola,77,7,soft drinks,beverages
+11182,Baby Spinach,123,4,packaged vegetables fruits,produce
+11520,Large Alfresco Eggs,86,16,eggs,dairy eggs
+11777,Red Raspberries,123,4,packaged vegetables fruits,produce
+11782,Bing Cherries,24,4,fresh fruits,produce
+12206,Basil Pesto,9,9,pasta sauce,dry goods pasta
+12341,Hass Avocados,32,4,packaged produce,produce
+12456,Organic Sunday Bacon,106,12,hot dogs bacon sausage,meat seafood
+13176,Bag of Organic Bananas,24,4,fresh fruits,produce
+13198,85% Lean Ground Beef,122,12,meat counter,meat seafood
+13249,Skim Milk,84,16,milk,dairy eggs
+13263,Non Fat Acai & Mixed Berries Yogurt,120,16,yogurt,dairy eggs
+13575,Apples,24,4,fresh fruits,produce
+13629,Organic Snipped Green Beans,83,4,fresh vegetables,produce
+13646,Lemon Hummus,67,20,fresh dips tapenades,deli
+13870,Lightly Salted Baked Snap Pea Crisps,107,19,chips pretzels,snacks
+13984,Organic Mint,16,4,fresh herbs,produce
+14084,Organic Unsweetened Vanilla Almond Milk,91,16,soy lactosefree,dairy eggs
+14678,Organic Frozen Peas,116,1,frozen produce,frozen
+14947,Pure Sparkling Water,115,7,water seltzer sparkling water,beverages
+14992,Green Beans,83,4,fresh vegetables,produce
+15290,Orange Bell Pepper,83,4,fresh vegetables,produce
+15872,Celery Hearts,83,4,fresh vegetables,produce
+15937,Shallot,83,4,fresh vegetables,produce
+16185,Sharp Cheddar Cheese,21,16,packaged cheese,dairy eggs
+16349,Organic Yams,83,4,fresh vegetables,produce
+16759,Organic Carrot Bunch,83,4,fresh vegetables,produce
+16797,Strawberries,24,4,fresh fruits,produce
+16953,Creamy Peanut Butter,88,13,spreads,pantry
+17461,Air Chilled Organic Boneless Skinless Chicken Breasts,35,12,poultry counter,meat seafood
+17600,"YoKids Squeezers Organic Low-Fat Yogurt, Strawberry",120,16,yogurt,dairy eggs
+17706,Organic Whole Grain Wheat English Muffins,93,3,breakfast bakery,bakery
+17794,Carrots,83,4,fresh vegetables,produce
+17872,Total 2% Lowfat Plain Greek Yogurt,120,16,yogurt,dairy eggs
+17948,Frozen Organic Wild Blueberries,116,1,frozen produce,frozen
+17949,Mild Cheddar Cheese Sticks,21,16,packaged cheese,dairy eggs
+18027,Ezekiel 4:9 Bread Organic Sprouted Whole Grain,112,3,bread,bakery
+18362,Organic Bread with 21 Whole Grains,112,3,bread,bakery
+18370,Organic Shredded Mozzarella,21,16,packaged cheese,dairy eggs
+18441,Organic Ketchup,72,13,condiments,pantry
+18465,Organic Grade A Free Range Large Brown Eggs,86,16,eggs,dairy eggs
+18523,Total 2% All Natural Greek Strained Yogurt with Honey,120,16,yogurt,dairy eggs
+18531,Organic Heavy Whipping Cream,53,16,cream,dairy eggs
+19019,Uncured Slow Cooked Ham,96,20,lunch meat,deli
+19048,Organic Butternut Squash,83,4,fresh vegetables,produce
+19057,Organic Large Extra Fancy Fuji Apple,24,4,fresh fruits,produce
+19348,Fat Free Milk,84,16,milk,dairy eggs
+19508,Corn Tortillas,128,3,tortillas flat bread,bakery
+19660,Spring Water,115,7,water seltzer sparkling water,beverages
+19678,Organic Russet Potato,83,4,fresh vegetables,produce
+19706,Organic Nectarine,24,4,fresh fruits,produce
+20082,Organic Whole Milk with DHA Omega-3,84,16,milk,dairy eggs
+20114,Jalapeno Peppers,83,4,fresh vegetables,produce
+20119,Sparkling Water Berry,115,7,water seltzer sparkling water,beverages
+20842,Total 0% Greek Yogurt,120,16,yogurt,dairy eggs
+20995,Organic Broccoli Florets,116,1,frozen produce,frozen
+21019,Roasted Red Pepper Hummus,67,20,fresh dips tapenades,deli
+21137,Organic Strawberries,24,4,fresh fruits,produce
+21267,Sourdough Bread,112,3,bread,bakery
+21288,Blackberries,24,4,fresh fruits,produce
+21376,Pretzel Crisps Original Deli Style Pretzel Crackers,107,19,chips pretzels,snacks
+21405,"Organic Red Radish, Bunch",83,4,fresh vegetables,produce
+21616,Organic Baby Arugula,123,4,packaged vegetables fruits,produce
+21709,Sparkling Lemon Water,115,7,water seltzer sparkling water,beverages
+21903,Organic Baby Spinach,123,4,packaged vegetables fruits,produce
+21938,Green Bell Pepper,83,4,fresh vegetables,produce
+22035,Organic Whole String Cheese,21,16,packaged cheese,dairy eggs
+22124,Total 0% Raspberry Yogurt,120,16,yogurt,dairy eggs
+22825,Organic D'Anjou Pears,24,4,fresh fruits,produce
+22935,Organic Yellow Onion,83,4,fresh vegetables,produce
+22963,Organic Roasted Turkey Breast,96,20,lunch meat,deli
+23165,Organic Leek,83,4,fresh vegetables,produce
+23375,Marinara Sauce,9,9,pasta sauce,dry goods pasta
+23734,Sour Cream,108,16,other creams cheeses,dairy eggs
+23909,2% Reduced Fat Milk,84,16,milk,dairy eggs
+24024,1% Lowfat Milk,84,16,milk,dairy eggs
+24184,Red Peppers,83,4,fresh vegetables,produce
+24489,Organic Whole Strawberries,116,1,frozen produce,frozen
+24561,Organic Cheese Frozen Pizza,79,1,frozen pizza,frozen
+24799,Vanilla Skyr Nonfat Yogurt,120,16,yogurt,dairy eggs
+24830,Organic Romaine,123,4,packaged vegetables fruits,produce
+24838,Unsweetened Almondmilk,91,16,soy lactosefree,dairy eggs
+24852,Banana,24,4,fresh fruits,produce
+24964,Organic Garlic,83,4,fresh vegetables,produce
+25138,Organic Plain Greek Whole Milk Yogurt,120,16,yogurt,dairy eggs
+25146,Original Orange Juice,31,7,refrigerated,beverages
+25340,Large Yellow Flesh Nectarine,24,4,fresh fruits,produce
+25659,Organic Coconut Milk,91,16,soy lactosefree,dairy eggs
+25890,Boneless Skinless Chicken Breasts,49,12,packaged poultry,meat seafood
+25931,Organic Baby Spinach Salad,123,4,packaged vegetables fruits,produce
+26165,Electrolyte Enhanced Water,115,7,water seltzer sparkling water,beverages
+26209,Limes,24,4,fresh fruits,produce
+26283,White Corn,83,4,fresh vegetables,produce
+26369,Organic Roma Tomato,83,4,fresh vegetables,produce
+26604,Organic Blackberries,24,4,fresh fruits,produce
+26620,Peach Pear Flavored Sparkling Water,115,7,water seltzer sparkling water,beverages
+26790,Organic AppleApple,99,15,canned fruit applesauce,canned goods
+26940,Organic Large Green Asparagus,83,4,fresh vegetables,produce
+27086,Half & Half,53,16,cream,dairy eggs
+27104,Fresh Cauliflower,83,4,fresh vegetables,produce
+27156,Organic Black Beans,59,15,canned meals beans,canned goods
+27344,Uncured Genoa Salami,96,20,lunch meat,deli
+27521,Organic Lacinato (Dinosaur) Kale,83,4,fresh vegetables,produce
+27845,Organic Whole Milk,84,16,milk,dairy eggs
+27966,Organic Raspberries,123,4,packaged vegetables fruits,produce
+28156,Total 0% Nonfat Plain Greek Yogurt,120,16,yogurt,dairy eggs
+28199,"Clementines, Bag",123,4,packaged vegetables fruits,produce
+28204,Organic Fuji Apple,24,4,fresh fruits,produce
+28289,Organic Shredded Carrots,123,4,packaged vegetables fruits,produce
+28465,Icelandic Style Skyr Blueberry Non-fat Yogurt,120,16,yogurt,dairy eggs
+28842,Bunched Cilantro,16,4,fresh herbs,produce
+28849,No Salt Added Black Beans,59,15,canned meals beans,canned goods
+28934,Frozen Broccoli Florets,116,1,frozen produce,frozen
+28985,Michigan Organic Kale,83,4,fresh vegetables,produce
+29447,"Milk, Organic, Vitamin D",84,16,milk,dairy eggs
+29487,Roma Tomato,83,4,fresh vegetables,produce
+29987,Shredded Mozzarella,21,16,packaged cheese,dairy eggs
+30169,Total 2% All Natural Plain Greek Yogurt,120,16,yogurt,dairy eggs
+30233,Organic Large Brown Grade AA Cage Free Eggs,86,16,eggs,dairy eggs
+30391,Organic Cucumber,83,4,fresh vegetables,produce
+30450,Creamy Almond Butter,88,13,spreads,pantry
+30489,Original Hummus,67,20,fresh dips tapenades,deli
+30776,Organic Raw Kombucha Gingerade,31,7,refrigerated,beverages
+31040,Sea Salt Pita Chips,107,19,chips pretzels,snacks
+31343,Shredded Mild Cheddar Cheese,21,16,packaged cheese,dairy eggs
+31506,Extra Virgin Olive Oil,19,13,oils vinegars,pantry
+31553,Fresh Ginger Root,83,4,fresh vegetables,produce
+31683,Original No Pulp 100% Florida Orange Juice,31,7,refrigerated,beverages
+31717,Organic Cilantro,16,4,fresh herbs,produce
+31915,Organic Red Delicious Apple,24,4,fresh fruits,produce
+32655,Organic Large Grade AA Brown Eggs,86,16,eggs,dairy eggs
+32689,Romaine Hearts,123,4,packaged vegetables fruits,produce
+32734,Spaghetti,131,9,dry pasta,dry goods pasta
+32864,Organic Baby Rainbow Carrots,123,4,packaged vegetables fruits,produce
+33000,Pure Irish Butter,36,16,butter,dairy eggs
+33120,Organic Egg Whites,86,16,eggs,dairy eggs
+33198,Sparkling Natural Mineral Water,115,7,water seltzer sparkling water,beverages
+33731,Grated Parmesan,21,16,packaged cheese,dairy eggs
+33754,Total 2% with Strawberry Lowfat Greek Strained Yogurt,120,16,yogurt,dairy eggs
+33787,Total 2% Lowfat Greek Strained Yogurt with Peach,120,16,yogurt,dairy eggs
+34050,Orange Juice,31,7,refrigerated,beverages
+34126,Organic Italian Parsley Bunch,16,4,fresh herbs,produce
+34243,Organic Baby Broccoli,83,4,fresh vegetables,produce
+34358,Garlic,83,4,fresh vegetables,produce
+34448,Original Veggie Straws,50,19,fruit vegetable snacks,snacks
+34969,Red Vine Tomato,83,4,fresh vegetables,produce
+35108,Salted Butter,36,16,butter,dairy eggs
+35140,Organic Whole Cashews,117,19,nuts seeds dried fruit,snacks
+35221,Lime Sparkling Water,115,7,water seltzer sparkling water,beverages
+35547,Organic Baby Kale,83,4,fresh vegetables,produce
+35939,Organic Jalapeno Pepper,83,4,fresh vegetables,produce
+35951,Organic Unsweetened Almond Milk,91,16,soy lactosefree,dairy eggs
+36011,Organic Fat Free Milk,84,16,milk,dairy eggs
+36070,"Super Spinach! Baby Spinach, Baby Bok Choy, Sweet Baby Kale",123,4,packaged vegetables fruits,produce
+36316,Lemon Sparkling Water,115,7,water seltzer sparkling water,beverages
+36695,Organic Hothouse Cucumbers,83,4,fresh vegetables,produce
+36865,Non Fat Raspberry Yogurt,120,16,yogurt,dairy eggs
+37158,Chicken & Maple Breakfast Sausage,52,1,frozen breakfast,frozen
+37646,Organic Gala Apples,24,4,fresh fruits,produce
+37687,Organic Spring Mix,123,4,packaged vegetables fruits,produce
+37766,XL Emerald White Seedless Grapes,123,4,packaged vegetables fruits,produce
+38159,Organic Yellow Peaches,24,4,fresh fruits,produce
+38273,Marinara Pasta Sauce,9,9,pasta sauce,dry goods pasta
+38293,Ground Turkey Breast,35,12,poultry counter,meat seafood
+38383,Organic White Onions,83,4,fresh vegetables,produce
+38400,Asparation/Broccolini/Baby Broccoli,83,4,fresh vegetables,produce
+38456,Large Grapefruit,24,4,fresh fruits,produce
+38689,Organic Reduced Fat Milk,84,16,milk,dairy eggs
+38739,Hass Avocado,83,4,fresh vegetables,produce
+38777,Organic Green Seedless Grapes,123,4,packaged vegetables fruits,produce
+39180,Organic Lowfat 1% Milk,84,16,milk,dairy eggs
+39275,Organic Blueberries,123,4,packaged vegetables fruits,produce
+39408,Gala Apples,24,4,fresh fruits,produce
+39475,Total Greek Strained Yogurt,120,16,yogurt,dairy eggs
+39619,Organic Tomato Basil Pasta Sauce,9,9,pasta sauce,dry goods pasta
+39812,Organic Thyme,16,4,fresh herbs,produce
+39877,Organic Granny Smith Apple,24,4,fresh fruits,produce
+39928,Organic Kiwi,24,4,fresh fruits,produce
+39984,Organic Dill,16,4,fresh herbs,produce
+39993,Vine Ripe Tomatoes,83,4,fresh vegetables,produce
+40174,2% Reduced Fat Organic Milk,84,16,milk,dairy eggs
+40310,Oven Roasted Turkey Breast,96,20,lunch meat,deli
+40332,"Cage Free Brown Eggs-Large, Grade A",86,16,eggs,dairy eggs
+40396,Guacamole,67,20,fresh dips tapenades,deli
+40545,Berry Medley,116,1,frozen produce,frozen
+40571,Total 2% Greek Strained Yogurt with Cherry 5.3 oz,120,16,yogurt,dairy eggs
+40604,Feta Cheese Crumbles,21,16,packaged cheese,dairy eggs
+40706,Organic Grape Tomatoes,123,4,packaged vegetables fruits,produce
+40723,Organic Cripps Pink Apples,24,4,fresh fruits,produce
+41065,Organic Yellow Squash,83,4,fresh vegetables,produce
+41220,Organic Romaine Lettuce,83,4,fresh vegetables,produce
+41290,Lemonade,31,7,refrigerated,beverages
+41665,Organic Mexican Blend Finely Shredded Cheese,21,16,packaged cheese,dairy eggs
+41787,Bartlett Pears,24,4,fresh fruits,produce
+41844,Honey Nut Cheerios,121,14,cereal,breakfast
+41950,Organic Tomato Cluster,83,4,fresh vegetables,produce
+42244,Total 2% All Natural Low Fat 2% Milkfat Greek Strained Yogurt,120,16,yogurt,dairy eggs
+42265,Organic Baby Carrots,123,4,packaged vegetables fruits,produce
+42342,Roasted Turkey Breast,96,20,lunch meat,deli
+42356,Strawberry Preserves,88,13,spreads,pantry
+42445,Organic Plain Whole Milk Yogurt,120,16,yogurt,dairy eggs
+42450,Macaroni & Cheese,38,1,frozen meals,frozen
+42585,Organic Extra Firm Tofu,14,20,tofu meat alternatives,deli
+42701,Organic Sour Cream,108,16,other creams cheeses,dairy eggs
+42736,Unsalted Butter,36,16,butter,dairy eggs
+42768,Organic Garbanzo Beans,59,15,canned meals beans,canned goods
+42828,Whipped Cream Cheese,108,16,other creams cheeses,dairy eggs
+43086,Super Greens Salad,123,4,packaged vegetables fruits,produce
+43122,Organic Bartlett Pear,24,4,fresh fruits,produce
+43295,Unsweetened Vanilla Almond Milk,91,16,soy lactosefree,dairy eggs
+43352,Raspberries,32,4,packaged produce,produce
+43713,Organic Creamy Peanut Butter,88,13,spreads,pantry
+43768,Organic Bell Pepper,83,4,fresh vegetables,produce
+43772,Cherubs Heavenly Salad Tomatoes,83,4,fresh vegetables,produce
+43789,Organic Basil,16,4,fresh herbs,produce
+43961,Organic Peeled Whole Baby Carrots,123,4,packaged vegetables fruits,produce
+44142,Red Onion,83,4,fresh vegetables,produce
+44359,Organic Small Bunch Celery,83,4,fresh vegetables,produce
+44422,Organic Old Fashioned Rolled Oats,130,14,hot cereal pancake mixes,breakfast
+44632,Sparkling Water Grapefruit,115,7,water seltzer sparkling water,beverages
+44683,Brussels Sprouts,83,4,fresh vegetables,produce
+44910,Organic Spring Mix Salad,123,4,packaged vegetables fruits,produce
+45007,Organic Zucchini,83,4,fresh vegetables,produce
+45066,Honeycrisp Apple,24,4,fresh fruits,produce
+45535,Organic Low Sodium Chicken Broth,69,15,soup broth bouillon,canned goods
+45633,Organic Beef Hot Dogs,106,12,hot dogs bacon sausage,meat seafood
+46149,Zero Calorie Cola,77,7,soft drinks,beverages
+46584,YoKids Blueberry & Strawberry/Vanilla Yogurt,120,16,yogurt,dairy eggs
+46667,Organic Ginger Root,83,4,fresh vegetables,produce
+46676,Total 0% Nonfat Greek Yogurt,120,16,yogurt,dairy eggs
+46802,Pineapple Chunks,116,1,frozen produce,frozen
+46906,Grape White/Green Seedless,24,4,fresh fruits,produce
+46969,Organic Bosc Pear,24,4,fresh fruits,produce
+46979,Asparagus,83,4,fresh vegetables,produce
+47144,Unsweetened Original Almond Breeze Almond Milk,91,16,soy lactosefree,dairy eggs
+47209,Organic Hass Avocado,24,4,fresh fruits,produce
+47626,Large Lemon,24,4,fresh fruits,produce
+47630,Medium Navel Orange,24,4,fresh fruits,produce
+47672,Uncured Hickory Smoked Sunday Bacon,106,12,hot dogs bacon sausage,meat seafood
+47734,Organic Green Cabbage,83,4,fresh vegetables,produce
+47759,Mandarin Oranges,24,4,fresh fruits,produce
+47766,Organic Avocado,24,4,fresh fruits,produce
+47977,Grapefruit Sparkling Water,115,7,water seltzer sparkling water,beverages
+48205,Spinach,123,4,packaged vegetables fruits,produce
+48364,Sweet Onion,83,4,fresh vegetables,produce
+48679,Organic Garnet Sweet Potato (Yam),83,4,fresh vegetables,produce
+48745,Globe Eggplant,83,4,fresh vegetables,produce
+49235,Organic Half & Half,53,16,cream,dairy eggs
+49383,Organic Bunch Beets,83,4,fresh vegetables,produce
+49520,Orange Sparkling Water,115,7,water seltzer sparkling water,beverages
+49683,Cucumber Kirby,83,4,fresh vegetables,produce
