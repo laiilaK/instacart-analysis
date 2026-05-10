@@ -10,7 +10,6 @@ import matplotlib.pyplot as plt
 import matplotlib.colors as mcolors
 
 # --- PATH CONFIGURATION ---
-# Correctly handle paths when running from dashboard/app.py
 current_dir = os.path.dirname(os.path.abspath(__file__))
 project_root = os.path.abspath(os.path.join(current_dir, ".."))
 sys.path.append(os.path.join(project_root, 'scripts'))
@@ -20,7 +19,6 @@ try:
 except ImportError:
     st.error(f"Could not find scripts/utils.py at {os.path.join(project_root, 'scripts')}")
 
-# Static images directory
 FIGURES_DIR = os.path.join(project_root, "outputs", "figures")
 
 # --- PAGE CONFIG ---
@@ -32,44 +30,295 @@ st.set_page_config(
 
 # --- CUSTOM CSS ---
 st.markdown("""
-    <style>
-    .main {
-        background-color: #0e1117;
-    }
-    .stTabs [data-baseweb="tab-list"] {
-        gap: 24px;
-    }
-    .stTabs [data-baseweb="tab"] {
-        height: 50px;
-        white-space: pre-wrap;
-        background-color: #161b22;
-        border-radius: 4px 4px 0px 0px;
-        gap: 1px;
-        padding-top: 10px;
-        padding-bottom: 10px;
-    }
-    .stTabs [aria-selected="true"] {
-        background-color: #238636;
-        color: white;
-    }
-    .stat-card {
-        background-color: #161b22;
-        padding: 20px;
-        border-radius: 8px;
-        border: 1px solid #30363d;
-        text-align: center;
-        transition: transform 0.2s ease;
-    }
-    .stat-card:hover {
-        transform: translateY(-2px);
-        border-color: #58a6ff;
-    }
-    h1, h2, h3 {
-        font-family: 'Inter', sans-serif;
-        font-weight: 600;
-    }
-    </style>
-    """, unsafe_allow_html=True)
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+/* ── Global Reset ── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, [class*="css"] {
+    font-family: 'DM Sans', sans-serif;
+    color: #e2e8f0;
+}
+
+.main .block-container {
+    padding: 2rem 2.5rem;
+    max-width: 1400px;
+}
+
+/* ── Background ── */
+.stApp {
+    background-color: #0a0d14;
+    background-image:
+        radial-gradient(ellipse 80% 40% at 50% -10%, rgba(56,189,248,0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 30% at 90% 80%, rgba(99,102,241,0.05) 0%, transparent 60%);
+}
+
+/* ── Sidebar ── */
+[data-testid="stSidebar"] {
+    background-color: #0d1117;
+    border-right: 1px solid #1e2530;
+    padding-top: 1.5rem;
+}
+[data-testid="stSidebar"] .block-container { padding: 1rem 1.25rem; }
+[data-testid="stSidebar"] h1 {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #475569;
+    margin-bottom: 1.25rem;
+}
+
+/* Sidebar sliders */
+[data-testid="stSlider"] > div > div > div { background-color: #38bdf8 !important; }
+[data-testid="stSlider"] > div > div { background-color: #1e2530 !important; }
+
+/* Sidebar divider */
+[data-testid="stSidebar"] hr { border-color: #1e2530; }
+
+/* Info box */
+.stAlert {
+    background-color: #111827 !important;
+    border: 1px solid #1e2530 !important;
+    border-radius: 8px !important;
+    font-size: 0.8rem;
+    color: #94a3b8 !important;
+}
+
+/* ── Page Title ── */
+.page-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 0.25rem;
+}
+.page-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: #f1f5f9;
+    margin: 0;
+}
+.page-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #38bdf8;
+    background: rgba(56,189,248,0.08);
+    border: 1px solid rgba(56,189,248,0.2);
+    border-radius: 4px;
+    padding: 2px 8px;
+}
+.page-subtitle {
+    font-size: 0.875rem;
+    color: #475569;
+    margin: 0.25rem 0 1.75rem;
+}
+
+/* ── Stat Cards ── */
+.stat-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 1.5rem;
+}
+.stat-card {
+    background: #0d1117;
+    border: 1px solid #1e2530;
+    border-radius: 10px;
+    padding: 16px 20px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+}
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #38bdf8, #818cf8);
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+.stat-card:hover { border-color: #2d3a4a; }
+.stat-card:hover::before { opacity: 1; }
+.stat-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #475569;
+    margin-bottom: 6px;
+}
+.stat-value {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: #f1f5f9;
+    line-height: 1;
+}
+.stat-value.accent { color: #38bdf8; }
+
+/* ── Tabs ── */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 0;
+    background: #0d1117;
+    border: 1px solid #1e2530;
+    border-radius: 8px;
+    padding: 4px;
+    margin-bottom: 1.5rem;
+}
+.stTabs [data-baseweb="tab"] {
+    height: 36px;
+    border-radius: 6px;
+    padding: 0 16px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #475569;
+    background: transparent;
+    border: none;
+    transition: all 0.15s ease;
+}
+.stTabs [data-baseweb="tab"]:hover { color: #94a3b8; background: #161b22; }
+.stTabs [aria-selected="true"] {
+    background: #161b22 !important;
+    color: #f1f5f9 !important;
+    border: 1px solid #1e2530 !important;
+}
+
+/* ── Section Headers ── */
+.section-header {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #475569;
+    margin: 0 0 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.section-header::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #1e2530;
+}
+
+/* ── Buttons ── */
+.stButton > button {
+    background: #0d1117;
+    color: #94a3b8;
+    border: 1px solid #1e2530;
+    border-radius: 7px;
+    padding: 8px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    transition: all 0.15s ease;
+}
+.stButton > button:hover {
+    background: #161b22;
+    color: #f1f5f9;
+    border-color: #38bdf8;
+}
+.stButton > button:active {
+    background: rgba(56,189,248,0.1);
+    border-color: #38bdf8;
+    color: #38bdf8;
+}
+
+/* ── Select Box ── */
+.stSelectbox > div > div {
+    background: #0d1117;
+    border-color: #1e2530 !important;
+    border-radius: 7px;
+    font-size: 0.85rem;
+    color: #e2e8f0;
+}
+.stSelectbox > div > div:hover { border-color: #38bdf8 !important; }
+[data-baseweb="popover"] { background: #0d1117 !important; border: 1px solid #1e2530 !important; }
+
+/* ── Tables ── */
+.stTable table {
+    background: #0d1117;
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.82rem;
+}
+.stTable th {
+    background: #111827;
+    color: #475569;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    border-bottom: 1px solid #1e2530;
+    padding: 10px 14px;
+}
+.stTable td {
+    color: #94a3b8;
+    border-bottom: 1px solid #111827;
+    padding: 9px 14px;
+}
+.stTable tr:hover td { background: #0d1117; color: #e2e8f0; }
+
+/* ── Spinner ── */
+.stSpinner > div { border-top-color: #38bdf8 !important; }
+
+/* ── Bar chart ── */
+[data-testid="stVegaLiteChart"] { border-radius: 8px; overflow: hidden; }
+
+/* ── Success / Warning / Error ── */
+.stSuccess {
+    background: rgba(34,197,94,0.08) !important;
+    border: 1px solid rgba(34,197,94,0.2) !important;
+    border-radius: 8px !important;
+    color: #4ade80 !important;
+    font-size: 0.82rem;
+}
+.stWarning {
+    background: rgba(234,179,8,0.06) !important;
+    border: 1px solid rgba(234,179,8,0.15) !important;
+    border-radius: 8px !important;
+    color: #facc15 !important;
+    font-size: 0.82rem;
+}
+.stError {
+    background: rgba(239,68,68,0.06) !important;
+    border: 1px solid rgba(239,68,68,0.15) !important;
+    border-radius: 8px !important;
+    color: #f87171 !important;
+    font-size: 0.82rem;
+}
+
+/* ── Image captions ── */
+.stImage figcaption {
+    font-size: 0.72rem;
+    color: #334155;
+    letter-spacing: 0.04em;
+    text-align: center;
+    margin-top: 6px;
+}
+
+/* ── Panel containers ── */
+.panel {
+    background: #0d1117;
+    border: 1px solid #1e2530;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: #0a0d14; }
+::-webkit-scrollbar-thumb { background: #1e2530; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #2d3a4a; }
+</style>
+""", unsafe_allow_html=True)
 
 # --- CACHED DATA LOADING ---
 @st.cache_resource
@@ -84,7 +333,6 @@ def get_graph(version="V3"):
 def filter_graph(_G_raw, weight_threshold):
     if weight_threshold == 0:
         return _G_raw.copy()
-    
     G = _G_raw.copy()
     edges_to_remove = [(u, v) for u, v, d in G.edges(data=True) if d.get('weight', 0) < weight_threshold]
     G.remove_edges_from(edges_to_remove)
@@ -112,179 +360,272 @@ def get_louvain_communities(_G):
     return partition, modularity
 
 # --- SIDEBAR ---
-st.sidebar.title("Control Panel")
-st.sidebar.markdown("Adjust parameters for network visualization and statistical analysis.")
+with st.sidebar:
+    st.markdown("<h1>Control Panel</h1>", unsafe_allow_html=True)
 
-weight_thresh = st.sidebar.slider("Min Edge Weight (Co-occurrence)", 0, 50, 0, help="Filter out associations that appear less than this many times.")
-top_n = st.sidebar.slider("Top-N Selector", 5, 100, 20, help="Number of nodes to show in rankings and charts.")
+    st.markdown("**Edge Filter**")
+    weight_thresh = st.slider(
+        "Min Co-occurrence Weight",
+        min_value=0, max_value=50, value=0,
+        help="Remove edges with fewer co-occurrences than this threshold."
+    )
 
-st.sidebar.divider()
-st.sidebar.info("Graph V3 (Association Rules) is used for this dashboard to ensure statistical significance.")
+    st.markdown("**Display**")
+    top_n = st.slider(
+        "Top-N Results",
+        min_value=5, max_value=100, value=20,
+        help="Number of items shown in rankings and charts."
+    )
+
+    st.divider()
+    st.info("Using **Graph V3** (Association Rules) — statistically filtered for significance.")
 
 # Load and filter graph
 G_base = get_graph("V3")
 G = filter_graph(G_base, weight_thresh)
 
 # --- HELPER FUNCTIONS ---
-def draw_pyvis(G_sub, height="600px"):
-    net = Network(height=height, width="100%", bgcolor="#0e1117", font_color="white", notebook=False)
-    
+def draw_pyvis(G_sub, height="580px"):
+    net = Network(height=height, width="100%", bgcolor="#0a0d14", font_color="#94a3b8", notebook=False)
+
     for node, attrs in G_sub.nodes(data=True):
         label = attrs.get('product_name', str(node))
-        color = attrs.get('color', '#3498db')
-        title = f"<b>{label}</b><br>ID: {node}"
+        color = attrs.get('color', '#38bdf8')
+        title = f"<b>{label}</b><br><span style='color:#64748b'>ID: {node}</span>"
         if 'community' in attrs:
             title += f"<br>Community: {attrs['community']}"
-        net.add_node(node, label=label, title=title, color=color, size=20)
-    
+        net.add_node(node, label=label, title=title, color=color, size=18,
+                     font={"size": 11, "color": "#94a3b8"})
+
     for u, v, d in G_sub.edges(data=True):
         weight = d.get('weight', 1)
-        net.add_edge(u, v, value=weight, title=f"Co-occurrence: {weight}", color="#586e75")
-    
-    # Efficient physics for faster rendering
-    net.toggle_physics(False)
+        net.add_edge(u, v, value=weight, title=f"Co-occurrence: {weight}",
+                     color={"color": "#1e2d3d", "highlight": "#38bdf8"})
+
+    net.toggle_physics(True)
     net.set_options("""
-    var options = {
+    {
       "physics": {
         "forceAtlas2Based": {
-          "gravitationalConstant": -50,
+          "gravitationalConstant": -55,
           "centralGravity": 0.01,
-          "springLength": 100,
+          "springLength": 110,
           "springConstant": 0.08
         },
         "maxVelocity": 50,
         "solver": "forceAtlas2Based",
-        "stabilization": {
-          "enabled": true,
-          "iterations": 100
-        }
-      }
+        "stabilization": { "enabled": true, "iterations": 120 }
+      },
+      "edges": { "smooth": { "type": "continuous" } },
+      "interaction": { "hover": true, "tooltipDelay": 100 }
     }
     """)
-    
+
     import uuid
     filename = os.path.join(current_dir, f"graph_{uuid.uuid4().hex}.html")
     net.save_graph(filename)
-    
+
     with open(filename, 'r', encoding='utf-8') as f:
-        html.html(f.read(), height=int(height[:-2]) + 50)
-    
+        content = f.read()
+        # Inject dark background into the generated HTML body
+        content = content.replace(
+            "<body>",
+            '<body style="background:#0a0d14;margin:0;padding:0;">'
+        )
+        html.html(content, height=int(height[:-2]) + 30, scrolling=False)
+
     os.remove(filename)
 
-# --- MAIN DASHBOARD ---
-st.title("Network Analytics Dashboard")
-st.markdown("Quantifying product associations and behavioral shopping patterns.")
+# --- MAIN HEADER ---
+st.markdown("""
+<div class="page-header">
+    <p class="page-title">Network Analytics</p>
+    <span class="page-badge">Instacart · V3</span>
+</div>
+<p class="page-subtitle">Quantifying product associations and behavioral shopping patterns</p>
+""", unsafe_allow_html=True)
 
+# --- GLOBAL STAT CARDS ---
+n_nodes = G.number_of_nodes()
+n_edges = G.number_of_edges()
+density  = nx.density(G)
+n_comps  = nx.number_connected_components(G) if n_nodes > 0 else 0
+
+st.markdown(f"""
+<div class="stat-row">
+  <div class="stat-card">
+    <div class="stat-label">Nodes</div>
+    <div class="stat-value accent">{n_nodes:,}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Edges</div>
+    <div class="stat-value accent">{n_edges:,}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Density</div>
+    <div class="stat-value">{density:.4f}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Components</div>
+    <div class="stat-value">{n_comps:,}</div>
+  </div>
+</div>
+""", unsafe_allow_html=True)
+
+# --- TABS ---
 tab1, tab2, tab3, tab4, tab5 = st.tabs([
-    "Network Overview", 
-    "Centrality Analysis", 
-    "Community Detection", 
-    "Link Prediction",
-    "Research Reports"
+    "  Network Overview  ",
+    "  Centrality  ",
+    "  Communities  ",
+    "  Link Prediction  ",
+    "  Research Reports  ",
 ])
 
-# --- TAB 1: OVERVIEW ---
+# ─────────────────────────────────────────────
+# TAB 1 · OVERVIEW
+# ─────────────────────────────────────────────
 with tab1:
-    col1, col2 = st.columns([3, 1])
-    with col1:
-        st.subheader("Interactive Product Network")
-        if G.number_of_nodes() > 0:
-            G_viz = G
-            if G.number_of_nodes() > 500:
-                LCC_nodes = max(nx.connected_components(G), key=len)
-                G_viz = G.subgraph(LCC_nodes).copy()
-            draw_pyvis(G_viz)
-        else:
-            st.error("No nodes match current filter.")
-    with col2:
-        st.subheader("Stats Panel")
-        st.markdown(f"""
-            <div class="stat-card">
-                <h3 style='margin:0;'>Nodes</h3><h2 style='color:#238636;'>{G.number_of_nodes()}</h2>
-            </div><br>
-            <div class="stat-card">
-                <h3 style='margin:0;'>Edges</h3><h2 style='color:#238636;'>{G.number_of_edges()}</h2>
-            </div><br>
-            <div class="stat-card">
-                <h3 style='margin:0;'>Density</h3><h2 style='color:#238636;'>{nx.density(G):.4f}</h2>
-            </div>
-        """, unsafe_allow_html=True)
-        st.write(f"**Connected Components:** {nx.number_connected_components(G)}")
+    st.markdown('<div class="section-header">Interactive Product Network</div>', unsafe_allow_html=True)
 
-# --- TAB 2: CENTRALITY ---
-with tab2:
-    st.header("Centrality & Influence")
-    cent_measure = st.selectbox("Select Centrality Measure", ["Degree", "Betweenness", "Closeness", "Eigenvector"])
     if G.number_of_nodes() > 0:
-        with st.spinner("Computing centrality metrics..."):
+        G_viz = G
+        if G.number_of_nodes() > 500:
+            LCC_nodes = max(nx.connected_components(G), key=len)
+            G_viz = G.subgraph(LCC_nodes).copy()
+        draw_pyvis(G_viz)
+    else:
+        st.error("No nodes match the current filter. Try lowering the edge weight threshold.")
+
+# ─────────────────────────────────────────────
+# TAB 2 · CENTRALITY
+# ─────────────────────────────────────────────
+with tab2:
+    st.markdown('<div class="section-header">Centrality & Influence</div>', unsafe_allow_html=True)
+
+    cent_measure = st.selectbox(
+        "Centrality measure",
+        ["Degree", "Betweenness", "Closeness", "Eigenvector"],
+        label_visibility="collapsed"
+    )
+
+    if G.number_of_nodes() > 0:
+        with st.spinner("Computing centrality…"):
             scores = calculate_centrality(G, cent_measure)
-        
+
         top_scores = sorted(scores.items(), key=lambda x: x[1], reverse=True)[:top_n]
         df_cent = pd.DataFrame(top_scores, columns=["node_id", "score"])
-        df_cent['Product Name'] = df_cent['node_id'].apply(lambda x: G.nodes[x].get('product_name', f"ID: {x}"))
-        
-        col_c1, col_c2 = st.columns([1, 1])
-        with col_c1:
-            st.bar_chart(df_cent.set_index('Product Name')['score'])
-        with col_c2:
+        df_cent['Product'] = df_cent['node_id'].apply(
+            lambda x: G.nodes[x].get('product_name', f"ID {x}")
+        )
+
+        col_chart, col_graph = st.columns([1, 1], gap="large")
+
+        with col_chart:
+            st.markdown('<div class="section-header">Top Products</div>', unsafe_allow_html=True)
+            st.bar_chart(
+                df_cent.set_index('Product')['score'],
+                color="#38bdf8",
+                height=420
+            )
+
+        with col_graph:
+            st.markdown('<div class="section-header">Subgraph View</div>', unsafe_allow_html=True)
             G_cent = G.copy()
             norm = mcolors.Normalize(vmin=min(scores.values()), vmax=max(scores.values()))
-            colormap = plt.get_cmap('viridis')
+            cmap = plt.get_cmap('cool')
             for node in G_cent.nodes():
-                hex_color = mcolors.to_hex(colormap(norm(scores.get(node, 0))))
-                G_cent.nodes[node]['color'] = hex_color
-            draw_pyvis(G_cent.subgraph([n for n, s in top_scores] + list(set([neighbor for n, s in top_scores for neighbor in G.neighbors(n)]))), height="400px")
+                G_cent.nodes[node]['color'] = mcolors.to_hex(cmap(norm(scores.get(node, 0))))
 
-# --- TAB 3: COMMUNITIES ---
+            top_nodes = [n for n, _ in top_scores]
+            neighbor_nodes = list({nb for n in top_nodes for nb in G.neighbors(n)})
+            subgraph_nodes = list(set(top_nodes + neighbor_nodes))
+            draw_pyvis(G_cent.subgraph(subgraph_nodes), height="420px")
+
+# ─────────────────────────────────────────────
+# TAB 3 · COMMUNITIES
+# ─────────────────────────────────────────────
 with tab3:
-    st.header("Community Detection")
-    if st.button("Execute Louvain Partitioning"):
+    st.markdown('<div class="section-header">Louvain Community Detection</div>', unsafe_allow_html=True)
+
+    if st.button("Run Louvain Partitioning"):
         if G.number_of_nodes() > 0:
-            with st.spinner("Analyzing graph structure..."):
+            with st.spinner("Partitioning graph…"):
                 partition, modularity = get_louvain_communities(G)
-            
+
+            n_communities = len(set(partition.values()))
+            st.success(f"Found **{n_communities}** communities · Modularity **{modularity:.4f}**")
+
             nx.set_node_attributes(G, partition, 'community')
-            st.success(f"Modularity: {modularity:.4f}")
-            colors = list(mcolors.TABLEAU_COLORS.values())
-            for node, cid in partition.items(): G.nodes[node]['color'] = colors[cid % len(colors)]
+            colors = [
+                "#38bdf8","#818cf8","#34d399","#fb923c",
+                "#f472b6","#a78bfa","#facc15","#2dd4bf",
+                "#f87171","#60a5fa","#4ade80","#e879f9"
+            ]
+            for node, cid in partition.items():
+                G.nodes[node]['color'] = colors[cid % len(colors)]
+
             draw_pyvis(G)
-        else: st.error("Empty graph.")
+        else:
+            st.error("Graph is empty — adjust the filter settings.")
 
-# --- TAB 4: PREDICTION ---
+# ─────────────────────────────────────────────
+# TAB 4 · LINK PREDICTION
+# ─────────────────────────────────────────────
 with tab4:
-    st.header("Link Prediction")
-    st.markdown("Predictive modeling for potential product associations based on network topology.")
-    
-    if st.button("Generate Link Predictions"):
-        if G.number_of_nodes() > 1:
-            with st.spinner("Processing prediction algorithms..."):
-                preds = sorted(list(nx.adamic_adar_index(G)), key=lambda x: x[2], reverse=True)[:top_n]
-            if preds:
-                res_data = [{"Product A": G.nodes[u].get('product_name', u), "Product B": G.nodes[v].get('product_name', v), "Score": round(s, 4)} for u, v, s in preds]
-                st.subheader(f"Top {top_n} Predicted Associations")
-                st.table(pd.DataFrame(res_data))
-            else:
-                st.warning("No high-probability links predicted with current topology.")
+    st.markdown('<div class="section-header">Predicted Associations</div>', unsafe_allow_html=True)
+    st.markdown(
+        "<p style='color:#475569;font-size:0.85rem;margin-bottom:1rem;'>"
+        "Adamic–Adar index prediction based on shared neighbourhood topology."
+        "</p>",
+        unsafe_allow_html=True
+    )
 
-# --- TAB 5: STATIC REPORTS ---
+    if st.button("Generate Predictions"):
+        if G.number_of_nodes() > 1:
+            with st.spinner("Running Adamic–Adar algorithm…"):
+                preds = sorted(
+                    list(nx.adamic_adar_index(G)),
+                    key=lambda x: x[2], reverse=True
+                )[:top_n]
+
+            if preds:
+                rows = [
+                    {
+                        "Product A": G.nodes[u].get('product_name', str(u)),
+                        "Product B": G.nodes[v].get('product_name', str(v)),
+                        "Score":     round(s, 4)
+                    }
+                    for u, v, s in preds
+                ]
+                df_pred = pd.DataFrame(rows)
+                df_pred.index += 1  # 1-based rank
+                st.table(df_pred)
+            else:
+                st.warning("No high-probability links found with the current graph topology.")
+        else:
+            st.warning("Not enough nodes to compute predictions.")
+
+# ─────────────────────────────────────────────
+# TAB 5 · RESEARCH REPORTS
+# ─────────────────────────────────────────────
 with tab5:
-    st.header("Technical Research Reports")
-    st.markdown("Static analytical outputs from the primary research pipeline.")
-    
-    # Grid of images
+    st.markdown('<div class="section-header">Static Research Outputs</div>', unsafe_allow_html=True)
+
     img_files = [
-        ("v3_comparison_with_legends.png", "Multi-Metric Centrality Comparison"),
-        ("link_pred_roc_curves.png", "Link Prediction ROC Curves"),
-        ("v3_communities_network.png", "Louvain Community Network"),
-        ("v3_network_dept_map_improved.png", "Departmental Alignment Map"),
-        ("degree_dist.png", "Network Degree Distribution"),
-        ("v3_community_size_dist.png", "Community Size Distribution")
+        ("v3_comparison_with_legends.png",     "Multi-Metric Centrality Comparison"),
+        ("link_pred_roc_curves.png",            "Link Prediction ROC Curves"),
+        ("v3_communities_network.png",          "Louvain Community Network"),
+        ("v3_network_dept_map_improved.png",    "Departmental Alignment Map"),
+        ("degree_dist.png",                     "Network Degree Distribution"),
+        ("v3_community_size_dist.png",          "Community Size Distribution"),
     ]
-    
-    cols = st.columns(2)
+
+    cols = st.columns(2, gap="medium")
     for i, (filename, caption) in enumerate(img_files):
         img_path = os.path.join(FIGURES_DIR, filename)
         if os.path.exists(img_path):
-            cols[i % 2].image(img_path, caption=caption, use_container_width=True)
+            with cols[i % 2]:
+                st.image(img_path, caption=caption, use_container_width=True)
         else:
-            cols[i % 2].warning(f"Image {filename} not found in outputs/figures/.")
+            with cols[i % 2]:
+                st.warning(f"`{filename}` not found in `outputs/figures/`")
