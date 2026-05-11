@@ -359,6 +359,14 @@ def get_louvain_communities(_G):
     modularity = community_louvain.modularity(partition, _G)
     return partition, modularity
 
+@st.cache_data
+def load_recommender_data():
+    """Load large transactional datasets for the recommendation engine."""
+    order_products = pd.read_csv(os.path.join(utils.RAW_DATA_DIR, 'order_products__prior.csv'))
+    products = pd.read_csv(os.path.join(utils.RAW_DATA_DIR, 'products.csv'))
+    reorder_rates = order_products.groupby('product_id')['reordered'].mean().rename('reorder_rate')
+    return order_products, products, reorder_rates
+
 # --- SIDEBAR ---
 with st.sidebar:
     st.markdown("<h1>Control Panel</h1>", unsafe_allow_html=True)
@@ -414,7 +422,12 @@ def draw_pyvis(G_sub, height="580px"):
         },
         "maxVelocity": 50,
         "solver": "forceAtlas2Based",
-        "stabilization": { "enabled": true, "iterations": 120 }
+        "stabilization": {
+          "enabled": true,
+          "iterations": 300,
+          "updateInterval": 25,
+          "fit": true
+        }
       },
       "edges": { "smooth": { "type": "continuous" } },
       "interaction": { "hover": true, "tooltipDelay": 100 }
@@ -427,13 +440,29 @@ def draw_pyvis(G_sub, height="580px"):
 
     with open(filename, 'r', encoding='utf-8') as f:
         content = f.read()
-        # Inject dark background into the generated HTML body
-        content = content.replace(
-            "<body>",
-            '<body style="background:#0a0d14;margin:0;padding:0;">'
-        )
-        html.html(content, height=int(height[:-2]) + 30, scrolling=False)
 
+    # Inject dark background + disable physics once stabilization finishes
+    stop_physics_script = """
+    <script>
+      document.addEventListener("DOMContentLoaded", function() {
+        var checkNetwork = setInterval(function() {
+          if (typeof network !== "undefined") {
+            clearInterval(checkNetwork);
+            network.once("stabilizationIterationsDone", function() {
+              network.setOptions({ physics: { enabled: false } });
+            });
+          }
+        }, 100);
+      });
+    </script>
+    """
+    content = content.replace(
+        "<body>",
+        '<body style="background:#0a0d14;margin:0;padding:0;">'
+    )
+    content = content.replace("</body>", stop_physics_script + "</body>")
+
+    html.html(content, height=int(height[:-2]) + 30, scrolling=False)
     os.remove(filename)
 
 # --- MAIN HEADER ---
@@ -448,36 +477,110 @@ st.markdown("""
 # --- GLOBAL STAT CARDS ---
 n_nodes = G.number_of_nodes()
 n_edges = G.number_of_edges()
-density  = nx.density(G)
-n_comps  = nx.number_connected_components(G) if n_nodes > 0 else 0
+n_comps = nx.number_connected_components(G) if n_nodes > 0 else 0
+
+# Largest Connected Component
+if n_nodes > 0:
+    LCC_nodes = max(nx.connected_components(G), key=len)
+    G_lcc = G.subgraph(LCC_nodes).copy()
+else:
+    G_lcc = G
+
+lcc_nodes   = G_lcc.number_of_nodes()
+lcc_edges   = G_lcc.number_of_edges()
+lcc_density = nx.density(G_lcc)
+lcc_pct     = (lcc_nodes / n_nodes * 100) if n_nodes > 0 else 0
+
+try:
+    lcc_avg_clustering = nx.average_clustering(G_lcc)
+except Exception:
+    lcc_avg_clustering = 0.0
+
+if lcc_nodes <= 500:
+    try:
+        lcc_avg_path = nx.average_shortest_path_length(G_lcc)
+        lcc_diameter = nx.diameter(G_lcc)
+    except Exception:
+        lcc_avg_path = None
+        lcc_diameter = None
+else:
+    lcc_avg_path = None
+    lcc_diameter = None
+
+avg_path_str  = f"{lcc_avg_path:.3f}"  if lcc_avg_path  is not None else "N/A"
+diameter_str  = str(lcc_diameter)      if lcc_diameter  is not None else "N/A"
+skipped_note  = '<div style="font-size:0.68rem;color:#334155;margin-top:4px;">LCC &gt; 500 nodes</div>'
+avg_path_note = "" if lcc_avg_path  is not None else skipped_note
+diameter_note = "" if lcc_diameter  is not None else skipped_note
 
 st.markdown(f"""
+<div style="margin-bottom:0.5rem;">
+  <span style="font-size:0.7rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#475569;">
+    Full Graph
+  </span>
+</div>
 <div class="stat-row">
   <div class="stat-card">
-    <div class="stat-label">Nodes</div>
+    <div class="stat-label">Total Nodes</div>
     <div class="stat-value accent">{n_nodes:,}</div>
   </div>
   <div class="stat-card">
-    <div class="stat-label">Edges</div>
+    <div class="stat-label">Total Edges</div>
     <div class="stat-value accent">{n_edges:,}</div>
-  </div>
-  <div class="stat-card">
-    <div class="stat-label">Density</div>
-    <div class="stat-value">{density:.4f}</div>
   </div>
   <div class="stat-card">
     <div class="stat-label">Components</div>
     <div class="stat-value">{n_comps:,}</div>
   </div>
+  <div class="stat-card">
+    <div class="stat-label">Overall Density</div>
+    <div class="stat-value">{nx.density(G):.5f}</div>
+  </div>
+</div>
+
+<div style="margin:1.25rem 0 0.5rem;">
+  <span style="font-size:0.7rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#475569;">
+    Largest Connected Component (LCC)
+  </span>
+</div>
+<div class="stat-row" style="grid-template-columns:repeat(6,1fr);">
+  <div class="stat-card">
+    <div class="stat-label">LCC Nodes</div>
+    <div class="stat-value accent">{lcc_nodes:,}</div>
+    <div style="font-size:0.7rem;color:#334155;margin-top:4px;">{lcc_pct:.1f}% of graph</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">LCC Edges</div>
+    <div class="stat-value accent">{lcc_edges:,}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">LCC Density</div>
+    <div class="stat-value">{lcc_density:.4f}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Avg Clustering</div>
+    <div class="stat-value">{lcc_avg_clustering:.4f}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Avg Path Length</div>
+    <div class="stat-value">{avg_path_str}</div>
+    {avg_path_note}
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Diameter</div>
+    <div class="stat-value">{diameter_str}</div>
+    {diameter_note}
+  </div>
 </div>
 """, unsafe_allow_html=True)
 
 # --- TABS ---
-tab1, tab2, tab3, tab4, tab5 = st.tabs([
+tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
     "  Network Overview  ",
     "  Centrality  ",
     "  Communities  ",
     "  Link Prediction  ",
+    "  Product Recommender  ",
     "  Research Reports  ",
 ])
 
@@ -518,14 +621,35 @@ with tab2:
             lambda x: G.nodes[x].get('product_name', f"ID {x}")
         )
 
-        col_chart, col_graph = st.columns([1, 1], gap="large")
+        col_chart, col_table, col_graph = st.columns([1.1, 0.8, 1.1], gap="large")
 
         with col_chart:
-            st.markdown('<div class="section-header">Top Products</div>', unsafe_allow_html=True)
+            st.markdown('<div class="section-header">Score Distribution</div>', unsafe_allow_html=True)
             st.bar_chart(
                 df_cent.set_index('Product')['score'],
                 color="#38bdf8",
                 height=420
+            )
+
+        with col_table:
+            st.markdown('<div class="section-header">Rankings</div>', unsafe_allow_html=True)
+            df_display = df_cent[['Product', 'score']].copy()
+            df_display.columns = ['Product', 'Score']
+            df_display.index = range(1, len(df_display) + 1)
+            df_display['Score'] = df_display['Score'].map(lambda x: f"{x:.4f}")
+            # Add degree count as extra context
+            df_display['Connections'] = df_cent['node_id'].apply(
+                lambda x: G.degree(x)
+            ).values
+            st.dataframe(
+                df_display,
+                use_container_width=True,
+                height=420,
+                column_config={
+                    "Product":     st.column_config.TextColumn("Product", width="large"),
+                    "Score":       st.column_config.TextColumn("Score",   width="small"),
+                    "Connections": st.column_config.NumberColumn("# Links", width="small"),
+                }
             )
 
         with col_graph:
@@ -606,9 +730,108 @@ with tab4:
             st.warning("Not enough nodes to compute predictions.")
 
 # ─────────────────────────────────────────────
-# TAB 5 · RESEARCH REPORTS
+# TAB 5 · RECOMMENDER
 # ─────────────────────────────────────────────
 with tab5:
+    st.markdown('<div class="section-header">Cross-Selling Recommender</div>', unsafe_allow_html=True)
+    
+    # Load required data
+    with st.spinner("Loading transactional history (this may take a moment)..."):
+        df_orders, df_prod, ser_reorder = load_recommender_data()
+    
+    # Identify Isolated vs LCC nodes
+    all_pids = set(G_base.nodes())
+    lcc_pids = set(G_lcc.nodes())
+    isolated_pids = all_pids - lcc_pids
+    
+    col_input, col_config = st.columns([2, 1], gap="large")
+    
+    with col_input:
+        st.markdown("**1. Select Target Product**")
+        # Searchable list of ALL products
+        prod_options = {row['product_id']: row['product_name'] for _, row in df_prod.iterrows()}
+        target_pid = st.selectbox(
+            "Search for a product...",
+            options=list(prod_options.keys()),
+            format_func=lambda x: f"{prod_options[x]} (ID: {x})",
+            label_visibility="collapsed"
+        )
+        
+        is_isolated = target_pid in isolated_pids
+        status_color = "#f87171" if is_isolated else "#4ade80"
+        status_text = "Isolated (Outside LCC)" if is_isolated else "Connected (In LCC)"
+        st.markdown(f"""
+        <div style="background:rgba(30,41,59,0.5); padding:12px; border-radius:8px; border-left:4px solid {status_color};">
+            <span style="color:#94a3b8; font-size:0.8rem;">Status:</span> 
+            <span style="color:{status_color}; font-weight:600; font-size:0.9rem;">{status_text}</span>
+        </div>
+        """, unsafe_allow_html=True)
+
+    with col_config:
+        st.markdown("**2. Strategy**")
+        strategy = st.radio(
+            "Recommendation Engine",
+            ["Approach A: Metadata", "Approach B: Co-occurrence", "Approach C: Hybrid"],
+            label_visibility="collapsed"
+        )
+        if strategy.startswith("Approach C"):
+            alpha = st.slider("Alpha (Co-occurrence Weight)", 0.0, 1.0, 0.6)
+        else:
+            alpha = 0.6
+
+    if st.button("Generate Recommendations", key="gen_recs"):
+        with st.spinner("Analyzing shopping patterns..."):
+            if strategy.startswith("Approach A"):
+                recs = utils.recommend_approach_A(target_pid, G_lcc, df_prod, top_k=top_n)
+            elif strategy.startswith("Approach B"):
+                recs = utils.recommend_approach_B(target_pid, df_orders, lcc_pids, top_k=top_n)
+            else:
+                recs = utils.recommend_approach_C(target_pid, df_orders, lcc_pids, ser_reorder, top_k=top_n, alpha=alpha)
+        
+        if not recs:
+            st.warning("No recommendations found. This product might have very limited purchase history.")
+        else:
+            # Display results
+            st.markdown(f'<div class="section-header">Top {len(recs)} Recommendations for "{prod_options[target_pid]}"</div>', unsafe_allow_html=True)
+            
+            recs_data = []
+            for pid in recs:
+                meta = df_prod[df_prod['product_id'] == pid].iloc[0]
+                recs_data.append({
+                    "Product": meta['product_name'],
+                    "Aisle": df_orders.merge(pd.read_csv(os.path.join(utils.RAW_DATA_DIR, 'aisles.csv')), on='aisle_id').iloc[0]['aisle'] if False else "View in Table", # Placeholder, let's just use meta
+                    "ID": pid,
+                    "Reorder Rate": f"{ser_reorder.get(pid, 0):.2%}"
+                })
+            
+            # Since df_prod doesn't have aisle names (just IDs), we should join them
+            aisles = pd.read_csv(os.path.join(utils.RAW_DATA_DIR, 'aisles.csv'))
+            depts = pd.read_csv(os.path.join(utils.RAW_DATA_DIR, 'departments.csv'))
+            df_display_recs = pd.DataFrame([
+                {
+                    "Rank": i+1,
+                    "Product": prod_options[pid],
+                    "Aisle": aisles[aisles['aisle_id'] == df_prod[df_prod['product_id'] == pid]['aisle_id'].values[0]]['aisle'].values[0],
+                    "Department": depts[depts['department_id'] == df_prod[df_prod['product_id'] == pid]['department_id'].values[0]]['department'].values[0],
+                    "Reorder Rate": f"{ser_reorder.get(pid, 0):.2%}"
+                }
+                for i, pid in enumerate(recs)
+            ])
+            
+            st.dataframe(
+                df_display_recs,
+                use_container_width=True,
+                hide_index=True,
+                column_config={
+                    "Rank": st.column_config.NumberColumn("Rank", width="small"),
+                    "Product": st.column_config.TextColumn("Recommended Product", width="large"),
+                }
+            )
+
+# ─────────────────────────────────────────────
+# TAB 6 · RESEARCH REPORTS
+# ─────────────────────────────────────────────
+with tab6:
     st.markdown('<div class="section-header">Static Research Outputs</div>', unsafe_allow_html=True)
 
     img_files = [

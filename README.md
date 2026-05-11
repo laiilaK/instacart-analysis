@@ -2,52 +2,86 @@
 
 This project performs a comprehensive Social Network Analysis on the Instacart Market Basket dataset. By modeling products as nodes and their co-occurrences in orders as edges, we uncover structural patterns in consumer behavior, identify product communities, and predict future co-purchases.
 
-## Project Overview
+---
 
-The project is divided into several analytical phases:
-1.  **Data Preprocessing & Sparsification:** Converting raw order data into edge lists and pruning the network using Association Rule mining (Support and Lift).
-2.  **Graph Metrics:** Evaluating the topology (density, clustering, degree distribution) of different graph versions.
-3.  **Centrality Comparison:** Identifying the most influential products using Degree, Betweenness, and Eigenvector centralities.
-4.  **Community Detection:** Clustering products into behavioral shopping groups using the Louvain algorithm.
-5.  **Link Prediction:** Evaluating how well network structure can predict future product associations using heuristics (Jaccard, Adamic-Adar) and machine learning (Random Forest).
+## Getting Started
 
-## Directory Structure
+### 1. Dataset Download (Step-by-Step)
+This project requires the **Instacart Market Basket Analysis** dataset from Kaggle.
 
-*   `data/`: Contains raw CSV files (products, aisles, departments, orders).
-*   `notebooks/`:
-    *   `01_eda_and_graph_construction.ipynb`: Initial exploration.
-    *   `02_graph_metrics_comparison.ipynb`: Topological analysis.
-    *   `03_centrality_comparison.ipynb`: Node importance analysis.
-    *   `04_community_analysis.ipynb`: Behavioral clustering.
-    *   `05_link_prediction.ipynb`: Predictive modeling.
-*   `scripts/`:
-    *   `01_data_preprocessing.py`: Generates the raw edge list.
-    *   `01b_sparsification.py`: Filters edges based on frequency and association rules.
-    *   `utils.py`: Shared helper functions and path configurations.
-*   `outputs/`: Stores generated figures, CSV reports, and result summaries.
-*   `report.tex`: Final comprehensive research report in LaTeX format.
+1.  **Go to Kaggle**: Visit the [Instacart Market Basket Analysis](https://www.kaggle.com/datasets/yasserh/instacart-online-grocery-basket-analysis-dataset) page.
+2.  **Download Files**: Download the following CSV files:
+    *   `aisles.csv`
+    *   `departments.csv`
+    *   `order_products__prior.csv`
+    *   `orders.csv`
+    *   `products.csv`
+3.  **Setup Directory**: Create a folder named `data/raw/` in the project root.
+4.  **Place Files**: Unzip and place all downloaded CSV files into `data/raw/`. 
 
-## Installation
+> [!IMPORTANT]
+> The scripts expect the files in `data/raw/`. Ensure the filenames match the list above exactly.
 
-1.  Clone the repository.
-2.  Install the required dependencies:
-    ```bash
-    pip install pandas numpy networkx matplotlib seaborn scikit-learn
-    ```
-3.  Ensure the Instacart dataset (CSV files) is placed in the `data/` directory.
+### 2. Installation
+Install the required Python libraries:
+```bash
+pip install -r requirements.txt
+```
+---
 
-## Usage
+## Project Structure
 
-1.  Run the preprocessing scripts to build the graph:
+### `data/`
+This is where all data lives. It is split into:
+-   `raw/`: The original Kaggle CSVs.
+-   `processed/`: Generated files (like `v3_edges.csv`) created by the scripts.
+
+### `scripts/`
+Core data processing logic. Run these in order to build the network:
+1.  `01_data_preprocessing.py`: Builds the initial massive co-purchase graph (V1).
+2.  `01b_sparsification.py`: Prunes the graph using Association Rules (Support/Lift) to create the V3 graph.
+3.  `utils.py`: Shared helper functions (graph loading, recommendation engine).
+
+### `notebooks/`
+Modular analysis of the network:
+-   `01_eda_and_graph_construction.ipynb`: Initial data exploration.
+-   `02_graph_metrics_comparison.ipynb`: Network topology (density, clustering).
+-   `03_centrality_comparison.ipynb`: Identifying influential products.
+-   `04_community_analysis.ipynb`: Thematic shopping cluster discovery.
+-   `05_link_prediction.ipynb`: Training the Random Forest predictor.
+-   `06_isolated_recommendations.ipynb`: Strategies for products outside the LCC.
+
+### `dashboard/`
+The interactive control center. 
+-   `app.py`: The Streamlit application that visualizes metrics, communities, and the live recommendation engine.
+
+### `outputs/`
+-   `figures/`: Generated plots used in the research report.
+-   `reports/`: Summaries and metrics in CSV format.
+
+---
+
+## Usage Flow
+
+1.  **Initialize the Graph**:
     ```bash
     python scripts/01_data_preprocessing.py
     python scripts/01b_sparsification.py
     ```
-2.  Explore the analysis step-by-step through the Jupyter notebooks in the `notebooks/` directory.
-3.  View the final summary data and visualizations in the `outputs/` folder.
+2.  **Launch the Dashboard**:
+    ```bash
+    streamlit run dashboard/app.py
+    ```
+3.  **Deep Dive**: Explore the `notebooks/` to see the underlying math and research behind each phase.
+
+---
 
 ## Key Results
 
-*   **Network Sparsification:** Reduced the graph from 40M edges (V1) to ~1,800 statistically significant edges (V3), improving interpretability.
-*   **Communities:** Discovered distinct shopping clusters (e.g., Produce Staples, Greek Yogurt enthusiasts, Beverages) that go beyond administrative categories.
-*   **Prediction:** Achieved an AUC-ROC of **0.97** using a Random Forest classifier for link prediction on the association-rule graph.
+*   **Sparsification**: Reduced 40M edges to ~1,800 statistically significant associations, making the "core" of consumer behavior visible.
+*   **Recommendation Accuracy**: Our hybrid model (Approach C) successfully predicts product affinity for isolated items with an AUC-ROC of **0.98**.
+
+---
+
+## Final Report
+A comprehensive research paper documenting the methodology and findings is available in `report.tex`.
